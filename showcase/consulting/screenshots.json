@@ -1,0 +1,56 @@
+[
+  {
+    "file": "01-tms-overview.png",
+    "name": "TMS Tracker - Overview",
+    "original": "https://brendannyates.github.io/tms-tracker/demo-v2-original.html",
+    "description": "Original interface with logos and pharmacy names redacted for consulting"
+  },
+  {
+    "file": "02-tms-schedule.png",
+    "name": "TMS Tracker - Scheduling",
+    "original": "https://brendannyates.github.io/tms-tracker/demo-v2-original.html",
+    "description": "Original interface with logos and pharmacy names redacted for consulting"
+  },
+  {
+    "file": "03-esketamine-overview.png",
+    "name": "Esketamine Tracker - Treatment Workflow",
+    "original": "https://brendannyates.github.io/esk-tracker/taskpane.html?demo=1",
+    "description": "Original interface with logos and pharmacy names redacted for consulting"
+  },
+  {
+    "file": "04-esketamine-medication.png",
+    "name": "Esketamine Tracker - Medication Operations",
+    "original": "https://brendannyates.github.io/esk-tracker/taskpane.html?demo=1",
+    "description": "Original interface with logos and pharmacy names redacted for consulting"
+  },
+  {
+    "file": "05-ir-portal.png",
+    "name": "IR Portal - Workflows",
+    "original": "https://brendannyates.github.io/IR-Portal/taskpane.html?demo=1",
+    "description": "Original interface with logos and pharmacy names redacted for consulting"
+  },
+  {
+    "file": "06-eligibility-benefits.png",
+    "name": "Eligibility - Benefits & Patient Responsibility",
+    "original": "https://brendannyates.github.io/sohar-eligibility-addin/dashboard.html?fees=1#benefits",
+    "description": "Original interface with logos and pharmacy names redacted for consulting"
+  },
+  {
+    "file": "07-clinic-workspace.png",
+    "name": "Clinic Workspace - Binder",
+    "original": "https://brendannyates.github.io/mhs-clinic-app/?demo=1#binder",
+    "description": "Original interface with logos and pharmacy names redacted for consulting"
+  },
+  {
+    "file": "08-project-management.png",
+    "name": "Project Management - Overview",
+    "original": "https://brendannyates.github.io/projects-app/?demo=1",
+    "description": "Original interface with logos and pharmacy names redacted for consulting"
+  },
+  {
+    "file": "09-bay-planning.png",
+    "name": "Clinical Bay Planning - Builder",
+    "original": "https://brendannyates.github.io/bay-map-builder/",
+    "description": "Original interface with logos and pharmacy names redacted for consulting"
+  }
+]
