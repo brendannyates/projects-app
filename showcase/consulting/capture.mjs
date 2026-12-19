@@ -7,11 +7,11 @@ const page=await browser.newPage({viewport:{width:1536,height:960},deviceScaleFa
 const tasks=[
   {file:'01-tms-overview.png',name:'TMS Tracker - Overview',url:'https://brendannyates.github.io/tms-tracker/demo-v2-original.html'},
   {file:'02-tms-schedule.png',name:'TMS Tracker - Scheduling',url:'https://brendannyates.github.io/tms-tracker/demo-v2-original.html',click:'Schedule'},
-  {file:'03-esketamine-overview.png',name:'Esketamine Tracker - Treatment Workflow',url:'https://brendannyates.github.io/esk-tracker/taskpane.html?demo=1'},
+  {file:'03-esketamine-overview.png',name:'Esketamine Tracker - Treatment Scheduling',url:'https://brendannyates.github.io/esk-tracker/taskpane.html?demo=1',click:'Schedule'},
   {file:'04-esketamine-medication.png',name:'Esketamine Tracker - Medication Operations',url:'https://brendannyates.github.io/esk-tracker/taskpane.html?demo=1',click:'Meds'},
   {file:'05-ir-portal.png',name:'IR Portal - Workflows',url:'https://brendannyates.github.io/IR-Portal/taskpane.html?demo=1'},
   {file:'06-eligibility-benefits.png',name:'Eligibility - Benefits & Patient Responsibility',url:'https://brendannyates.github.io/sohar-eligibility-addin/dashboard.html?fees=1#benefits'},
-  {file:'07-clinic-workspace.png',name:'Clinic Workspace - Binder',url:'https://brendannyates.github.io/mhs-clinic-app/?demo=1#binder'},
+  {file:'07-portfolio-gallery.png',name:'Portfolio - Application Directory',url:'https://brendannyates.github.io/projects-app/showcase/'},
   {file:'08-project-management.png',name:'Project Management - Overview',url:'https://brendannyates.github.io/projects-app/?demo=1'},
   {file:'09-bay-planning.png',name:'Clinical Bay Planning - Builder',url:'https://brendannyates.github.io/bay-map-builder/'}
 ];
@@ -26,11 +26,12 @@ for(const task of tasks){
  await page.waitForTimeout(1300);
  if(task.file==='05-ir-portal.png'){
   try{
-    const field=page.locator('input[type="text"]').first();
+    const field=page.locator('#whoNew');
     if(await field.isVisible({timeout:500})){
       await field.fill('Consulting Demo');
-      const btn=page.getByRole('button',{name:/add your name|continue|start|save/i}).first();
+      const btn=page.locator('button[data-act="addUser"]');
       if(await btn.isVisible({timeout:700}))await btn.click({timeout:1700});
+      await page.waitForTimeout(700);
     }
   }catch(e){console.log('IR ONBOARDING',e.message.slice(0,150))}
  }
@@ -39,6 +40,13 @@ for(const task of tasks){
     const b=page.getByRole('button',{name:new RegExp('^'+task.click+'(?:\\s|$)','i')}).first();
     if(await b.isVisible({timeout:900}))await b.click({timeout:2000});
   }catch(e){console.log('NAVIGATION',task.file,e.message.slice(0,110))}
+ }
+ if(task.file==='09-bay-planning.png'){
+   try{
+     await page.getByRole('button',{name:'Start from a template'}).click({timeout:2500});
+     await page.locator('button[data-act="tpl"][data-id="one-room"]').click({timeout:2500});
+     await page.waitForTimeout(700);
+   }catch(e){console.log('BAY TEMPLATE',e.message.slice(0,120))}
  }
  await page.waitForTimeout(450);
  await page.evaluate(({sourcePharmacy,sourceBrand})=>{
@@ -56,7 +64,7 @@ for(const task of tasks){
    }
    const css=document.createElement('style');
    css.id='consulting-redactions';
-   css.textContent='img,picture,svg,canvas,[role="img"],[class*="logo" i],[id*="logo" i]{visibility:hidden!important}*,*:before,*:after{background-image:none!important}body{scroll-behavior:auto!important}';
+   css.textContent='img,picture,[role="img"],[class*="logo" i],[id*="logo" i],svg[aria-label*="logo" i]{visibility:hidden!important}*,*:before,*:after{background-image:none!important}body{scroll-behavior:auto!important}';
    document.head.appendChild(css);
  },{sourcePharmacy:pharmacy.source,sourceBrand:brand.source});
  const content=await page.locator('body').innerText({timeout:10000}).catch(()=> '');
