@@ -13,7 +13,7 @@
   },
   {
     "file": "03-esketamine-overview.png",
-    "name": "Esketamine Tracker - Treatment Workflow",
+    "name": "Esketamine Tracker - Treatment Scheduling",
     "original": "https://brendannyates.github.io/esk-tracker/taskpane.html?demo=1",
     "description": "Original interface with logos and pharmacy names redacted for consulting"
   },
@@ -36,9 +36,9 @@
     "description": "Original interface with logos and pharmacy names redacted for consulting"
   },
   {
-    "file": "07-clinic-workspace.png",
-    "name": "Clinic Workspace - Binder",
-    "original": "https://brendannyates.github.io/mhs-clinic-app/?demo=1#binder",
+    "file": "07-portfolio-gallery.png",
+    "name": "Portfolio - Application Directory",
+    "original": "https://brendannyates.github.io/projects-app/showcase/",
     "description": "Original interface with logos and pharmacy names redacted for consulting"
   },
   {
