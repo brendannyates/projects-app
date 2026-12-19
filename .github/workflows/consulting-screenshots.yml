@@ -31,9 +31,19 @@ jobs:
               assert f.stat().st_size > 12000, f"{f.name} unexpectedly small"
               print(f.name, f.stat().st_size)
           PY
+      - name: Package high-resolution images
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          folder=Path('showcase/consulting/assets')
+          with ZipFile('showcase/consulting/consulting-screenshots.zip','w',ZIP_DEFLATED,compresslevel=6) as out:
+              for f in sorted(folder.glob('*.png')):
+                  out.write(f,f.name)
+          PY
       - name: Commit screenshots to the portfolio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A showcase/consulting/assets showcase/consulting/screenshots.json
+          git add -A showcase/consulting/assets showcase/consulting/screenshots.json showcase/consulting/consulting-screenshots.zip
           git diff --cached --quiet || (git commit -m "Add anonymized consulting screenshots from original demos" && git push)
