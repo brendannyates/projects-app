@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 const output='showcase/consulting/assets';
 await fs.mkdir(output,{recursive:true});
+await fs.rm(output+'/07-clinic-workspace.png',{force:true});
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 const page=await browser.newPage({viewport:{width:1536,height:960},deviceScaleFactor:1.25});
 const tasks=[
