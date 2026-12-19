@@ -1,0 +1,39 @@
+name: Capture consulting screenshots
+on:
+  push:
+    paths:
+      - "showcase/consulting/capture.mjs"
+      - "showcase/consulting/index.html"
+      - ".github/workflows/consulting-screenshots.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Chromium automation
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium
+      - name: Capture branded-safe screenshots
+        run: node showcase/consulting/capture.mjs
+      - name: Check files generated
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          folder=Path('showcase/consulting/assets')
+          files=sorted(folder.glob('*.png'))
+          assert len(files)==9, f"Expected 9 shots, got {len(files)}"
+          for f in files:
+              assert f.stat().st_size > 12000, f"{f.name} unexpectedly small"
+              print(f.name, f.stat().st_size)
+          PY
+      - name: Commit screenshots to the portfolio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add showcase/consulting/assets/*.png showcase/consulting/screenshots.json
+          git diff --cached --quiet || (git commit -m "Add anonymized consulting screenshots from original demos" && git push)
