@@ -42,6 +42,9 @@ for(const task of tasks){
     if(await b.isVisible({timeout:900}))await b.click({timeout:2000});
   }catch(e){console.log('NAVIGATION',task.file,e.message.slice(0,110))}
  }
+ if(task.file==='03-esketamine-overview.png'){
+   try{ await page.getByRole('button',{name:/Mon 12\/21/}).first().click({timeout:1900});await page.waitForTimeout(300); }catch(e){console.log('ESK DATE',e.message.slice(0,120))}
+ }
  if(task.file==='09-bay-planning.png'){
    try{
      await page.getByRole('button',{name:'Start from a template'}).click({timeout:2500});
@@ -65,7 +68,7 @@ for(const task of tasks){
    }
    const css=document.createElement('style');
    css.id='consulting-redactions';
-   css.textContent='img,picture,[role="img"],[class*="logo" i],[id*="logo" i],svg[aria-label*="logo" i]{visibility:hidden!important}*,*:before,*:after{background-image:none!important}body{scroll-behavior:auto!important}';
+   css.textContent='img,picture,[role="img"],[class*="logo" i],[id*="logo" i],svg[aria-label*="logo" i]{visibility:hidden!important}*,*:before,*:after{background-image:none!important}header .mark{visibility:hidden!important}body{scroll-behavior:auto!important}';
    document.head.appendChild(css);
  },{sourcePharmacy:pharmacy.source,sourceBrand:brand.source});
  const content=await page.locator('body').innerText({timeout:10000}).catch(()=> '');
